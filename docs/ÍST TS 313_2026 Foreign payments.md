@@ -1,7 +1,7 @@
 ---
 title: "ÍST TS 313:2026"
 author: ICS 35.240
-date: "Entry into force 26-10-2026"
+date: "Entry into force 14-12-2026"
 subject: "Icelandic Online Banking Webservices "
 keywords: [IOBWS, ÍST, TS, 313]
 subtitle: ["Tækniforskrift - Erlendar greiðslur  ", "Technical Specification - Foreign payments"]
@@ -110,7 +110,7 @@ The elements listed in [Table @tbl:tbl_data_domestic] are used in the domestic p
                                           Credit          Credit 
                                           Transfers**     Transfers**      
   --------------------------------------- --------------- -----------------
-  **endToEndIdentification**              N/A             N/A
+  **endToEndIdentification**              Optional        Optional
 
   **instructionIdentification**           Optional        Optional
 
@@ -120,9 +120,9 @@ The elements listed in [Table @tbl:tbl_data_domestic] are used in the domestic p
 
   **chargesAccount**                      Optional        Optional
 
-  **ultimateDebtor**                      N/A             N/A
+  **ultimateDebtor**                      Optional        Optional
 
-  **ultimateDebtorId**                    N/A             N/A
+  **ultimateDebtorId**                    Optional        Optional
 
   **instructedAmount**                    Mandatory       Mandatory
 
@@ -140,9 +140,9 @@ The elements listed in [Table @tbl:tbl_data_domestic] are used in the domestic p
 
   **creditorAddress**                     Mandatory       Mandatory
 
-  **ultimateCreditor**                    N/A             N/A
+  **ultimateCreditor**                    Optional        Optional
 
-  **ultimateCreditorId**                  N/A             N/A
+  **ultimateCreditorId**                  Optional        Optional
 
   **icelandicPurposeCode**                N/A             N/A
 

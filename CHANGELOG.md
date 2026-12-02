@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. The project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Payments & Deposits 3.4.0] - 2026-12-14
+
+- Minor version release of TS 310 and TS 313, both identify as version 3.4.
+- IOBWS3.3.yaml renamed to IOBWS3.4.yaml to match minor version. Documents TS 310 and TS 313, linter ignore file and README.md updated to reference IOBWS3.4.yaml.
+- Foreign payment product names aligned on *sepa-credit-transfers* and *cross-border-credit-transfers*: the *paymentInitiationDomestic_json* description and request examples 7 and 8 no longer use *foreign-payment-sepa* and *foreign-payment-cross-border*. Quoting of the foreign entries in the *paymentInitiation* request body description fixed.
+- *paymentInitiationDomesticWithStatusResponse* can now echo the foreign-only request elements *creditorAgentName*, *creditorAgentAddress*, *serviceLevel* and *centralBankPurposeCode*, which are defined on *paymentInitiationDomestic_json* and in the TS 313 data element table but were missing from the single payment response.
+- *paymentInitiationBulkElementDomestic_json* can now carry a foreign payee: *creditorName*, *creditorAddress*, *creditorAgent*, *creditorAgentName*, *creditorAgentAddress*, *chargeBearer* and *serviceLevel* added, mirroring the single payment request as TS 313 states for bulk entries. The bulk response element *bulkPaymentInitiationElementDomesticWithStatus* inherits them through *allOf*.
+- TS 313 data element table: *endToEndIdentification* changed from N/A to Optional for both foreign payment products. TS 310 lists it as Optional for the shared domestic schema, and the single payment response and the bulk element both return it.
+- TS 313 data element table: *ultimateDebtor*, *ultimateDebtorId*, *ultimateCreditor* and *ultimateCreditorId* changed from N/A to Optional for both foreign payment products. The fields are already optional properties of *paymentInitiationDomestic_json* and *paymentInitiationBulkElementDomestic_json*, so no schema change is needed.
+- *paymentInitiationDomesticWithStatusResponse* now returns *ultimateDebtorId* and *ultimateCreditorId* to match the request body.
+- *bulkPaymentInitiationDomesticWithStatusResponse* now returns the batch booking top element fields *endToEndIdentification*, *debtorId*, *icelandicPurposeCode*, *remittanceInformationUnstructured* and *remittanceInformationStructuredArray* to match *bulkPaymentInitiationDomestic_json*.
+- *address* schema now enforces the ISO 20022 PostalAddress lengths: *buildingNumber* maxLength 16, *townName* maxLength 35, *postCode* maxLength 16, alongside the existing *streetName* maxLength 70. Fixed the misspelt *buildingNumber* key in the schema example.
+
 ## [Documents 3.2] - 2026-12-02
 
 - Minor version release of TS 314, identifying as version 3.2. Overhaul of the Documents contract to align with the RB Documents API and the patterns of TS 315 Claims: single document creation and retrieval, batches as a separate resource, cross-references as addressable resources, storage system removed from the API, and the common IOBWS error model. Consolidates PRs #287 and #290.
